@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stay at Home University - 居家大学官方网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.8;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        /* 顶部导航栏 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2c3e50;
+            color: #fff;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-list a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-list a:hover {
+            color: #f1c40f;
+        }
+        /* 轮播图容器 */
+        .carousel {
+            margin-top: 70px;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+        .carousel-inner {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            animation: carousel 16s infinite linear;
+        }
+        .carousel-item {
+            width: 25%;
+            height: 100%;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+        @keyframes carousel {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(0); }
+            25% { transform: translateX(-25%); }
+            45% { transform: translateX(-25%); }
+            50% { transform: translateX(-50%); }
+            70% { transform: translateX(-50%); }
+            75% { transform: translateX(-75%); }
+            95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 40px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 28px;
+            margin: 60px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f1c40f;
+            position: relative;
+            top: -10px;
+        }
+        /* 板块配图样式 */
+        .section-img {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .intro {
+            font-size: 16px;
+            text-indent: 2em;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+        ul {
+            list-style: none;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+        li {
+            font-size: 16px;
+            margin: 12px 0;
+            position: relative;
+        }
+        li::before {
+            content: "✅";
+            position: absolute;
+            left: -25px;
+            color: #27ae60;
+        }
+        /* 报名表单样式 */
+        .form-container {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+        .form-title {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #f1c40f;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #f1c40f;
+            color: #2c3e50;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #f39c12;
+        }
+        /* 联系我们板块 */
+        .contact {
+            background-color: #ecf0f1;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+            line-height: 2;
+        }
+        .contact-title {
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .contact p {
+            font-size: 16px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #f1c40f;
+            color: #2c3e50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 998;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: #f39c12;
+        }
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+            .nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .carousel {
+                height: 250px;
+            }
+            .carousel-text {
+                font-size: 22px;
+            }
+            .container {
+                padding: 20px 25px;
+                margin: 30px auto;
+            }
+            h1 {
+                font-size: 30px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            .section-img {
+                height: 200px;
+            }
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://picsum.photos/200/200?random=1" alt="居家大学校徽" class="logo-img">
+                SAHU 居家大学
+            </div>
+            <ul class="nav-list">
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#college">学院设置</a></li>
+                <li><a href="#course">特色课程</a></li>
+                <li><a href="#admission">录取流程</a></li>
+                <li><a href="#life">校园生活</a></li>
+                <li><a href="#apply">立即报名</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 图片轮播 -->
+    <div class="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <img src="https://picsum.photos/1920/450?random=2" alt="居家大学-被窝学术中心">
+            </div>
+            <div class="carousel-item">
+                <img src="https://picsum.photos/1920/450?random=3" alt="居家大学-零食供应链基地">
+            </div>
+            <div class="carousel-item">
+                <img src="https://picsum.photos/1920/450?random=4" alt="居家大学-沙发工位区">
+            </div>
+            <div class="carousel-item">
+                <img src="https://picsum.photos/1920/450?random=5" alt="居家大学-线上毕业典礼">
+            </div>
+        </div>
+        <div class="carousel-text">Stay at Home University<br>躺平也能拿名校学位</div>
+    </div>
+
+    <!-- 主内容容器 -->
+    <div class="container">
+        <h1>Stay at Home University</h1>
+        <p class="subtitle">世界顶尖「足不出户」高等学府 · 2026年全球招生正式开启</p>
+
+        <!-- 关于我们 -->
+        <h2 id="about">关于我们</h2>
+        <img src="https://picsum.photos/1200/300?random=6" alt="居家大学校园全景" class="section-img">
+        <p class="intro">Stay at Home University（简称SAHU，居家大学）创立于2020年疫情元年，是全球首个经「国际宅家学术联盟」认证的虚拟高等学府，打破“上学必须出门”的传统认知，以「躺平式学术成长」为核心理念，让每一位热爱宅家、精通摸鱼的精英，都能在被窝、沙发、餐桌实现学历提升与专业成长。</p>
+        <p class="intro">本校坐拥全球规模最大的「野生鸡学院」，办学6年累计收到超10万份入学申请，录取率仅8.8%（只选最会宅的精英），校友遍布全球180个国家，均为各行业「居家办公/学习」顶尖人才。我们的使命：让宅家成为一种专业、一种学历、一种值得骄傲的生活方式！</p>
+
+        <!-- 学院设置 -->
+        <h2 id="college">学院设置</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://picsum.photos/300/180?random=7" alt="野生鸡学院" class="card-img">
+                <h3>野生鸡学院</h3>
+                <p>王牌核心学院，主打摸鱼学、拖延症管理、网课划水技巧、居家摆烂经济学、DDL极限赶工法等金牌专业，师资均为全球摸鱼大师。</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/300/180?random=8" alt="睡衣工程学院" class="card-img">
+                <h3>睡衣工程学院</h3>
+                <p>工科特色学院，深耕睡衣高效办公设计、沙发工位人体工学、床上电脑支架适配、居家WiFi信号优化等实用方向，毕业即就业。</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/300/180?random=9" alt="零食供应链学院" class="card-img">
+                <h3>零食供应链学院</h3>
+                <p>商科新锐学院，探索宅家零食囤货最优解、深夜外卖配送效率、零食与网课搭配美学、居家食材保鲜技术等前沿领域，实现零食自由。</p>
+            </div>
+        </div>
+
+        <!-- 特色课程 -->
+        <h2 id="course">特色课程</h2>
+        <img src="https://picsum.photos/1200/300?random=10" alt="居家大学课堂瞬间" class="section-img">
+        <ul>
+            <li>《Zoom背景美学：3分钟假装在图书馆/咖啡馆/海外名校》</li>
+            <li>《拖延症与DDL的共生关系：最后24小时高效赶工通关秘籍》</li>
+            <li>《泡面的108种高端吃法：从速食到米其林级摆盘与调味》</li>
+            <li>《床上办公的脊椎保护指南：躺平工作8小时不腰疼的秘诀》</li>
+            <li>《居家零食收纳与保鲜：10平米小窝实现30天零食囤货自由》</li>
+            <li>《网课划水终极技巧：挂课不被发现、后台听歌不卡顿》</li>
+            <li>《肥宅快乐水品鉴：可乐/雪碧/芬达的搭配与饮用礼仪》</li>
+            <li>《居家轻运动：沙发深蹲、床上瑜伽、客厅散步，无需器材练出好身材》</li>
+        </ul>
+
+        <!-- 录取流程 -->
+        <h2 id="admission">录取流程</h2>
+        <img src="https://picsum.photos/1200/300?random=11" alt="居家大学录取通知书配送" class="section-img">
+        <ul>
+            <li>提交申请：无需成绩单、无需推荐信，仅需上传1张「被窝里用电脑」的真实照片，填写恶搞报名表单即可</li>
+            <li>审核标准：不看成绩看实力，重点考察宅家时长、零食储备量、网课摸鱼次数、拖延症等级、沙发工位舒适度</li>
+            <li>发放通知：录取通知书由专属外卖小哥配送，附赠炸鸡1份+肥宅快乐水1瓶+睡衣1套作为入学礼</li>
+            <li>入学注册：保持「足不出户」满14天即可完成注册，全程无需到校，家门=校门，床=课桌，沙发=图书馆</li>
+            <li>开学上课：所有课程为线上直播+录播，支持倍速、后台播放，挂课满200小时即可结课</li>
+        </ul>
+
+        <!-- 校园生活 -->
+        <h2 id="life">校园生活</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://picsum.photos/300/180?random=12" alt="虚拟宿舍" class="card-img">
+                <h3>虚拟宿舍</h3>
+                <p>你的床就是专属宿舍，枕头=贴心室友，被子=和蔼宿管，全程无矛盾、无宿舍查寝、无卫生检查，想怎么躺就怎么躺。</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/300/180?random=13" alt="线上社团" class="card-img">
+                <h3>特色线上社团</h3>
+                <p>开设熬夜党互助会、零食测评社、网课划水联盟、居家追剧社、肥宅健身团，线上交友不社恐，兴趣相投才相聚。</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/300/180?random=14" alt="云毕业典礼" class="card-img">
+                <h3>云毕业典礼</h3>
+                <p>穿着睡衣参加Zoom云毕业盛典，校长远程为你颁发「宅家精英」镀金学位证书，全网直播见证，外卖小哥为你拨穗。</p>
+            </div>
+        </div>
+
+        <!-- 恶搞报名表单 -->
+        <h2 id="apply">2026年全球招生 · 立即报名</h2>
+        <div class="form-container">
+            <h3 class="form-title">居家大学入学申请表单（恶搞版）</h3>
+            <form id="applyForm">
+                <div class="form-group">
+                    <label for="name">你的宅家昵称</label>
+                    <input type="text" id="name" placeholder="例：被窝摸鱼大师、沙发摆烂达人" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">每日宅家时长（小时）</label>
+                    <input type="number" id="time" min="8" max="24" placeholder="低于8小时不予录取哦~" required>
+                </div>
+                <div class="form-group">
+                    <label for="snack">你的常备零食TOP1</label>
+                    <input type="text" id="snack" placeholder="例：薯片、泡面、巧克力、肥宅快乐水" required>
+                </div>
+                <div class="form-group">
+                    <label for="college">申请就读学院</label>
+                    <select id="college" required>
+                        <option value="">请选择学院</option>
+                        <option value="野生鸡学院">野生鸡学院（王牌推荐）</option>
+                        <option value="睡衣工程学院">睡衣工程学院</option>
+                        <option value="零食供应链学院">零食供应链学院</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reason">申请理由（一句话）</label>
+                    <input type="text" id="reason" placeholder="例：我想躺平拿学位，宅家变精英！" required>
+                </div>
+                <button type="submit" class="submit-btn">提交申请 · 坐等炸鸡入学礼</button>
+            </form>
+        </div>
+
+        <!-- 联系我们 -->
+        <h2 id="contact">联系我们</h2>
+        <div class="contact">
+            <p class="contact-title">📞 居家大学招生办 & 校务处</p>
+            <p>校 长：Emma Johnson（全球首席摸鱼大师）</p>
+            <p>学校地址：你家沙发靠垫缝里（精准定位，无需导航）</p>
+            <p>招生办邮箱：stay@home.university（24小时自动回复炸鸡优惠券）</p>
+            <p>招生办电话：10086（转人工请说「我要上居家大学」）</p>
+            <p>官方客服：你的专属外卖小哥（下单备注「SAHU咨询」秒回）</p>
+            <p>校 训：躺平不摆烂，宅家亦成才 🎓</p>
+        </div>
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // 回到顶部按钮显示/隐藏
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // 报名表单提交事件（恶搞提示）
+        const applyForm = document.getElementById('applyForm');
+        applyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`恭喜${name}！你的入学申请已通过初审！🎉\n专属外卖小哥将在1小时内配送：炸鸡1份+肥宅快乐水1瓶+居家大学录取通知书1份\n请保持手机畅通，坐等收货吧！`);
+            applyForm.reset();
+        });
+
+        // 导航栏平滑滚动
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
